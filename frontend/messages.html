@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alumni Messages</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-light: #4895ef;
+      --secondary: #3f37c9;
+      --dark: #1b263b;
+      --light: #f8f9fa;
+      --success: #4cc9f0;
+      --danger: #f72585;
+      --warning: #f8961e;
+      --info: #560bad;
+      --border-radius: 12px;
+      --box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background-color: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    
+    header h2 {
+      font-size: 2.5rem;
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    
+    .header-decoration {
+      position: absolute;
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--danger));
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+    
+    .messages-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .messages-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .message-section {
+      background-color: white;
+      border-radius: var(--border-radius);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 1.5rem;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .message-section h3 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .message-list {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+    
+    /* Custom scrollbar */
+    .message-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .message-list::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+    
+    .message-list::-webkit-scrollbar-thumb {
+      background: var(--primary-light);
+      border-radius: 10px;
+    }
+    
+    .message-card {
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background-color: var(--light);
+      border-radius: var(--border-radius);
+      border-left: 4px solid var(--primary);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .message-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .message-card.received {
+      border-left-color: var(--success);
+    }
+    
+    .message-card.sent {
+      border-left-color: var(--info);
+    }
+    
+    .message-card p {
+      margin-bottom: 0.5rem;
+    }
+    
+    .message-card .meta {
+      font-size: 0.85rem;
+      color: #6c757d;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+    }
+    
+    .message-card strong {
+      color: var(--dark);
+      font-weight: 500;
+    }
+    
+    .message-form {
+      background-color: white;
+      border-radius: var(--border-radius);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 2rem;
+    }
+    
+    .message-form h3 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--dark);
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #ddd;
+      border-radius: var(--border-radius);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+    }
+    
+    textarea.form-control {
+      min-height: 150px;
+      resize: vertical;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+      width: 100%;
+    }
+    
+    .btn:hover {
+      background-color: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    .error {
+      color: var(--danger);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+    
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+      color: #6c757d;
+    }
+    
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #dee2e6;
+    }
+    
+    .timestamp {
+      font-size: 0.8rem;
+      color: #adb5bd;
+    }
+    
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h2><i class="fas fa-envelope-open-text"></i> Alumni Messages</h2>
+      <div class="header-decoration"></div>
+    </header>
+    
+    <div class="messages-container">
+      <!-- Received Messages Section -->
+      <div class="message-section">
+        <h3><i class="fas fa-inbox"></i> Inbox</h3>
+        <div id="receivedMessages" class="message-list">
+          <div class="empty-state">
+            <i class="fas fa-envelope"></i>
+            <p>Loading your messages...</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Sent Messages Section -->
+      <div class="message-section">
+        <h3><i class="fas fa-paper-plane"></i> Sent</h3>
+        <div id="sentMessages" class="message-list">
+          <div class="empty-state">
+            <i class="fas fa-paper-plane"></i>
+            <p>Loading your sent messages...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="message-form">
+      <h3><i class="fas fa-edit"></i> Compose Message</h3>
+      <div class="form-group">
+        <label for="receiver_id">Recipient ID</label>
+        <input type="text" id="receiver_id" class="form-control" placeholder="Enter recipient's alumni ID">
+      </div>
+      <div class="form-group">
+        <label for="content">Your Message</label>
+        <textarea id="content" class="form-control" rows="5" placeholder="Write your message here..."></textarea>
+      </div>
+      <button id="sendMessageButton" class="btn">
+        <span id="sendButtonText">Send Message</span>
+        <span id="sendButtonLoader" class="loading" style="display: none;"></span>
+      </button>
+      <div id="sendMessageError" class="error"></div>
+    </div>
+  </div>
+
+  <script>
+    const alumniId = localStorage.getItem("alumni_id");
+
+    // Load received and sent messages when the page is loaded
+    window.onload = function() {
+      if (!alumniId) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      loadMessages();
+    };
+
+    function loadMessages() {
+      // Fetch received messages
+      fetch(`http://localhost:3000/api/messages/received/${alumniId}`)
+        .then((res) => res.json())
+        .then((data) => {
+          const receivedMessageList = document.getElementById("receivedMessages");
+          receivedMessageList.innerHTML = "";
+
+          if (data.length === 0) {
+            receivedMessageList.innerHTML = `
+              <div class="empty-state">
+                <i class="fas fa-envelope-open"></i>
+                <p>No messages received yet</p>
+                <small>Your inbox is empty</small>
+              </div>
+            `;
+          } else {
+            data.forEach((message) => {
+              const messageCard = document.createElement("div");
+              messageCard.classList.add("message-card", "received");
+              messageCard.innerHTML = `
+                <p><strong><i class="fas fa-user"></i> From:</strong> ${message.sender_name} (${message.sender_email})</p>
+                <p class="message-content">${message.content}</p>
+                <div class="meta">
+                  <span class="timestamp"><i class="far fa-clock"></i> ${new Date(message.timestamp).toLocaleString()}</span>
+                </div>
+              `;
+              receivedMessageList.appendChild(messageCard);
+            });
+          }
+        })
+        .catch((err) => {
+          console.error("Error fetching received messages:", err);
+          document.getElementById("receivedMessages").innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-exclamation-triangle"></i>
+              <p>Failed to load messages</p>
+              <small>Please try again later</small>
+            </div>
+          `;
+        });
+
+      // Fetch sent messages
+      fetch(`http://localhost:3000/api/messages/sent/${alumniId}`)
+        .then((res) => res.json())
+        .then((data) => {
+          const sentMessageList = document.getElementById("sentMessages");
+          sentMessageList.innerHTML = "";
+
+          if (data.length === 0) {
+            sentMessageList.innerHTML = `
+              <div class="empty-state">
+                <i class="fas fa-paper-plane"></i>
+                <p>No sent messages yet</p>
+                <small>You haven't sent any messages</small>
+              </div>
+            `;
+          } else {
+            data.forEach((message) => {
+              const messageCard = document.createElement("div");
+              messageCard.classList.add("message-card", "sent");
+              messageCard.innerHTML = `
+                <p><strong><i class="fas fa-user"></i> To:</strong> ${message.receiver_name} (${message.receiver_email})</p>
+                <p class="message-content">${message.content}</p>
+                <div class="meta">
+                  <span class="timestamp"><i class="far fa-clock"></i> ${new Date(message.timestamp).toLocaleString()}</span>
+                </div>
+              `;
+              sentMessageList.appendChild(messageCard);
+            });
+          }
+        })
+        .catch((err) => {
+          console.error("Error fetching sent messages:", err);
+          document.getElementById("sentMessages").innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-exclamation-triangle"></i>
+              <p>Failed to load sent messages</p>
+              <small>Please try again later</small>
+            </div>
+          `;
+        });
+    }
+
+    // Send a message when the button is clicked
+    document.getElementById("sendMessageButton").addEventListener("click", function() {
+      const receiverId = document.getElementById("receiver_id").value.trim();
+      const content = document.getElementById("content").value.trim();
+      const errorElement = document.getElementById("sendMessageError");
+      const buttonText = document.getElementById("sendButtonText");
+      const buttonLoader = document.getElementById("sendButtonLoader");
+
+      // Validate the inputs
+      if (!receiverId || !content) {
+        errorElement.textContent = "Please fill in all fields";
+        return;
+      }
+
+      // Show loading state
+      buttonText.style.display = "none";
+      buttonLoader.style.display = "inline-block";
+      errorElement.textContent = "";
+
+      // Send the message via the API
+      fetch("http://localhost:3000/api/messages/send", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          sender_id: alumniId,
+          receiver_id: receiverId,
+          content: content,
+        }),
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.success) {
+            // Clear form
+            document.getElementById("receiver_id").value = "";
+            document.getElementById("content").value = "";
+            
+            // Show success message
+            errorElement.textContent = "";
+            showToast("Message sent successfully!", "success");
+            
+            // Reload messages
+            loadMessages();
+          } else {
+            errorElement.textContent = data.message || "Failed to send message";
+          }
+        })
+        .catch((err) => {
+          console.error("Error sending message:", err);
+          errorElement.textContent = "An error occurred while sending the message";
+        })
+        .finally(() => {
+          // Reset button state
+          buttonText.style.display = "inline-block";
+          buttonLoader.style.display = "none";
+        });
+    });
+
+    function showToast(message, type = "success") {
+      // In a real app, you would implement a proper toast notification
+      alert(message);
+    }
+  </script>
+</body>
+</html>

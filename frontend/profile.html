@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Profile | Alumni Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-dark: #3a56d4;
+      --secondary: #3f37c9;
+      --dark: #1a1a2e;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --success: #4cc9f0;
+      --warning: #f72585;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: #f5f7ff;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    nav {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-brand {
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    nav a:hover {
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .nav-links a i {
+      font-size: 0.9rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 2rem;
+    }
+
+    .profile-sidebar {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      padding: 2rem;
+      height: fit-content;
+      text-align: center;
+    }
+
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 1.5rem;
+      border: 5px solid #e9ecef;
+      background-color: #f1f3f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 3rem;
+      font-weight: bold;
+    }
+
+    .profile-name {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+
+    .profile-title {
+      color: var(--primary);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .profile-details {
+      text-align: left;
+      margin-top: 1.5rem;
+    }
+
+    .detail-item {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+
+    .detail-item i {
+      color: var(--primary);
+      margin-top: 0.2rem;
+      font-size: 1rem;
+    }
+
+    .detail-label {
+      font-weight: 500;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .detail-value {
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .profile-content {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      padding: 2rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #f1f3f5;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title i {
+      color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #e9ecef;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      background-color: #f8f9fa;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+      background-color: white;
+    }
+
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-block {
+      display: block;
+      width: 100%;
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #f1f3f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      background-color: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 992px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      
+      .profile-sidebar {
+        text-align: left;
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 1.5rem;
+        align-items: center;
+      }
+      
+      .profile-avatar {
+        margin: 0;
+        width: 100px;
+        height: 100px;
+      }
+      
+      .profile-info {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .full-width {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .profile-sidebar {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      .profile-avatar {
+        margin: 0 auto 1rem;
+      }
+      
+      .profile-info {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation bar -->
+  <nav>
+    <div class="nav-brand">
+      <i class="fas fa-graduation-cap"></i>
+      <span>AlumniConnect</span>
+    </div>
+    <div class="nav-links">
+      <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+      <a href="alumni.html"><i class="fas fa-users"></i> Alumni</a>
+      <a href="messages.html"><i class="fas fa-envelope"></i> Messages</a>
+      <a href="announcements.html"><i class="fas fa-bullhorn"></i> Announcements</a>
+      <a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a>
+      <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Profile Sidebar -->
+    <aside class="profile-sidebar">
+      <div class="profile-avatar" id="avatarInitials">
+        <!-- Initials will be inserted here by JS -->
+      </div>
+      <div class="profile-info">
+        <h1 class="profile-name" id="username">John Doe</h1>
+        <p class="profile-title" id="designation">Senior Software Engineer</p>
+      </div>
+      
+      <div class="profile-details">
+        <div class="detail-item">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <div class="detail-label">Email</div>
+            <div class="detail-value" id="useremail">john.doe@example.com</div>
+          </div>
+        </div>
+        
+        <div class="detail-item">
+          <i class="fas fa-graduation-cap"></i>
+          <div>
+            <div class="detail-label">Degree</div>
+            <div class="detail-value" id="degree">Computer Science</div>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <i class="fas fa-university"></i>
+          <div>
+            <div class="detail-label">Department</div>
+            <div class="detail-value" id="department_display">Not specified</div>
+          </div>
+        </div>
+        
+        <div class="detail-item">
+          <i class="fas fa-building"></i>
+          <div>
+            <div class="detail-label">Company</div>
+            <div class="detail-value" id="company">Tech Corp Inc.</div>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <i class="fas fa-briefcase"></i>
+          <div>
+            <div class="detail-label">Current Job</div>
+            <div class="detail-value" id="current_job_display">Not specified</div>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <i class="fas fa-building-user"></i>
+          <div>
+            <div class="detail-label">Organization</div>
+            <div class="detail-value" id="organization_display">Not specified</div>
+          </div>
+        </div>
+        
+        <div class="detail-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <div class="detail-label">Location</div>
+            <div class="detail-value" id="location">San Francisco, CA</div>
+          </div>
+        </div>
+        
+        <div class="detail-item">
+          <i class="fas fa-phone"></i>
+          <div>
+            <div class="detail-label">Phone</div>
+            <div class="detail-value" id="phone">+1 (555) 123-4567</div>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <i class="fas fa-calendar"></i>
+          <div>
+            <div class="detail-label">Batch Year</div>
+            <div class="detail-value" id="batch_display">Not specified</div>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <i class="fas fa-comment"></i>
+          <div>
+            <div class="detail-label">Bio</div>
+            <div class="detail-value" id="bio_display">Not specified</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="social-links">
+        <a href="#" id="linkedinLink" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-link"><i class="fas fa-globe"></i></a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="profile-content">
+      <h2 class="section-title"><i class="fas fa-user-edit"></i> Update Profile</h2>
+      
+      <form id="updateForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" class="form-control" placeholder="Enter your full name" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" placeholder="Enter your email" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone_input" class="form-control" placeholder="Enter your phone number" />
+          </div>
+          
+          <div class="form-group">
+            <label for="designation_input">Designation</label>
+            <input type="text" id="designation_input" class="form-control" placeholder="Your current position" />
+          </div>
+          
+          <div class="form-group">
+            <label for="organization">Organization</label>
+            <input type="text" id="organization" class="form-control" placeholder="Your current organization" />
+          </div>
+          
+          <div class="form-group">
+            <label for="degree">Degree</label>
+            <input type="text" id="degree_input" class="form-control" placeholder="Your degree" />
+          </div>
+          
+          <div class="form-group">
+            <label for="department">Department</label>
+            <input type="text" id="department" class="form-control" placeholder="Your department" />
+          </div>
+          
+          <div class="form-group">
+            <label for="current_job">Current Job</label>
+            <input type="text" id="current_job" class="form-control" placeholder="Your current job title" />
+          </div>
+
+          <div class="form-group">
+            <label for="batch">Batch Year*</label>
+            <input type="number" id="batch" class="form-control" placeholder="Graduation year" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="company">Company</label>
+            <input type="text" id="company_input" class="form-control" placeholder="Current employer" />
+          </div>
+          
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location_input" class="form-control" placeholder="City, Country" />
+          </div>
+          
+          <div class="form-group">
+            <label for="linkedin">LinkedIn Profile</label>
+            <input type="url" id="linkedin" class="form-control" placeholder="https://linkedin.com/in/yourprofile" />
+          </div>
+          
+          <div class="form-group full-width">
+            <label for="bio">Bio</label>
+            <textarea id="bio" class="form-control" rows="4" placeholder="Tell us about yourself..."></textarea>
+          </div>
+          
+          <div class="form-group full-width">
+            <button type="submit" class="btn btn-primary btn-block">
+              <i class="fas fa-save"></i> Update Profile
+            </button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  
+  <script>
+    const alumniId = localStorage.getItem("alumni_id");
+
+    if (!alumniId) {
+      window.location.href = "index.html";
+    }
+
+    function getInitials(name) {
+      if (!name) return 'A';
+      return name.split(' ').map(n => n[0]).join('').toUpperCase();
+    }
+
+    function showAlert(message, type = 'error') {
+      const alert = document.createElement('div');
+      alert.style.position = 'fixed';
+      alert.style.bottom = '20px';
+      alert.style.right = '20px';
+      alert.style.backgroundColor = type === 'success' ? '#4CAF50' : '#F44336';
+      alert.style.color = 'white';
+      alert.style.padding = '12px 24px';
+      alert.style.borderRadius = '4px';
+      alert.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+      alert.style.zIndex = '1000';
+      alert.style.display = 'flex';
+      alert.style.alignItems = 'center';
+      alert.style.gap = '10px';
+      alert.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i><span>${message}</span>`;
+      document.body.appendChild(alert);
+      
+      setTimeout(() => {
+        alert.style.opacity = '0';
+        setTimeout(() => alert.remove(), 300);
+      }, 3000);
+    }
+
+    async function loadProfile() {
+      try {
+        const response = await fetch(`http://localhost:3000/api/profile/${alumniId}`);
+        
+        if (!response.ok) {
+          throw new Error(`Failed to load profile: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        
+        // Update profile display
+        document.getElementById("username").textContent = data.name || 'Alumni Member';
+        document.getElementById("useremail").textContent = data.email || 'Not specified';
+        document.getElementById("degree").textContent = data.degree || 'Not specified';
+        document.getElementById("company").textContent = data.company || 'Not specified';
+        document.getElementById("location").textContent = data.location || 'Location not set';
+        document.getElementById("phone").textContent = data.phone || 'Not provided';
+        document.getElementById("designation").textContent = data.designation || 'Alumni';
+        document.getElementById("department_display").textContent = data.department || 'Not specified';
+        document.getElementById("current_job_display").textContent = data.current_job || 'Not specified';
+        document.getElementById("organization_display").textContent = data.organization || 'Not specified';
+        document.getElementById("batch_display").textContent = data.batch_year || 'Not specified';
+        document.getElementById("bio_display").textContent = data.bio || 'Not specified';
+        
+        // Update form fields
+        document.getElementById("name").value = data.name || '';
+        document.getElementById("email").value = data.email || '';
+        document.getElementById("phone_input").value = data.phone || '';
+        document.getElementById("designation_input").value = data.designation || '';
+        document.getElementById("organization").value = data.organization || '';
+        document.getElementById("degree_input").value = data.degree || '';
+        document.getElementById("department").value = data.department || '';
+        document.getElementById("current_job").value = data.current_job || '';
+        document.getElementById("company_input").value = data.company || '';
+        document.getElementById("location_input").value = data.location || '';
+        document.getElementById("linkedin").value = data.LinkedIn_profile || '';
+        document.getElementById("bio").value = data.bio || '';
+        document.getElementById("batch").value = data.batch_year || '';
+        
+        // Update avatar and LinkedIn link
+        document.getElementById("avatarInitials").textContent = getInitials(data.name);
+        const linkedinLink = document.getElementById("linkedinLink");
+        if (data.LinkedIn_profile) {
+          linkedinLink.href = data.LinkedIn_profile;
+        } else {
+          linkedinLink.href = "#";
+        }
+        
+      } catch (err) {
+        showAlert('Failed to load profile data', 'error');
+        console.error('Profile load error:', err);
+      }
+    }
+
+    document.getElementById("updateForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      
+      // Show loading state
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+      
+      try {
+        // Collect and validate form data
+        const formData = {
+          name: document.getElementById("name").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          phone: document.getElementById("phone_input").value.trim(),
+          designation: document.getElementById("designation_input").value.trim(),
+          organization: document.getElementById("organization").value.trim(),
+          degree: document.getElementById("degree_input").value.trim(),
+          department: document.getElementById("department").value.trim(),
+          current_job: document.getElementById("current_job").value.trim(),
+          company: document.getElementById("company_input").value.trim(),
+          location: document.getElementById("location_input").value.trim(),
+          LinkedIn_profile: document.getElementById("linkedin").value.trim(),
+          bio: document.getElementById("bio").value.trim(),
+          batch_year: document.getElementById("batch").value.trim()
+        };
+
+        // Frontend validation
+        if (!formData.name) {
+          throw new Error("Full name is required");
+        }
+
+        if (!formData.email) {
+          throw new Error("Email address is required");
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+          throw new Error("Please enter a valid email address");
+        }
+
+        if (!formData.batch_year || isNaN(formData.batch_year)) {
+          throw new Error("Batch year must be a valid number");
+        }
+
+        if (formData.phone && !/^[6-9]\d{9}$/.test(formData.phone)) {
+          throw new Error("Phone must be 10 digits starting with 6-9");
+        }
+
+        // Prepare data for API
+        const apiData = {
+          name: formData.name,
+          email: formData.email,
+          batch_year: parseInt(formData.batch_year),
+          phone: formData.phone || null,
+          designation: formData.designation || null,
+          organization: formData.organization || null,
+          degree: formData.degree || null,
+          department: formData.department || null,
+          current_job: formData.current_job || null,
+          company: formData.company || null,
+          location: formData.location || null,
+          LinkedIn_profile: formData.LinkedIn_profile || null,
+          bio: formData.bio || null
+        };
+
+        console.log(apiData);
+
+        const response = await fetch(`http://localhost:3000/api/profile/${alumniId}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(apiData),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          let errorMessage = 'Update failed'; // Default message
+          if (result.error) {
+            errorMessage = result.error; // Handles "Database error", "Profile not found"
+          } else if (result.message) {
+            errorMessage = result.message; // Should ideally be for success, but good fallback
+          } else if (result.errors && Array.isArray(result.errors)) {
+            // Handles validation errors from express-validator
+            errorMessage = result.errors.map(err => err.msg).join(', ');
+          }
+          throw new Error(errorMessage);
+        }
+
+        showAlert('Profile updated successfully!', 'success');
+
+        // Immediately update the UI fields without waiting for fetch
+        document.getElementById("username").textContent = apiData.name || 'Alumni Member';
+        document.getElementById("useremail").textContent = apiData.email || 'Not specified';
+        document.getElementById("degree").textContent = apiData.degree || 'Not specified';
+        document.getElementById("company").textContent = apiData.company || 'Not specified';
+        document.getElementById("location").textContent = apiData.location || 'Location not set';
+        document.getElementById("phone").textContent = apiData.phone || 'Not provided';
+        document.getElementById("designation").textContent = apiData.designation || 'Alumni';
+        document.getElementById("department_display").textContent = apiData.department || 'Not specified';
+        document.getElementById("current_job_display").textContent = apiData.current_job || 'Not specified';
+        document.getElementById("organization_display").textContent = apiData.organization || 'Not specified';
+        document.getElementById("batch_display").textContent = apiData.batch_year || 'Not specified';
+        document.getElementById("bio_display").textContent = apiData.bio || 'Not specified';
+        document.getElementById("avatarInitials").textContent = getInitials(apiData.name);
+        const linkedinLink = document.getElementById("linkedinLink");
+        linkedinLink.href = apiData.LinkedIn_profile || '#';
+
+        // Optional: Also reload in background to sync with DB
+        loadProfile();
+
+      } catch (error) {
+        console.error('Update error:', error);
+        showAlert(error.message, 'error');
+      } finally {
+        // Reset button state
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+      }
+    });
+
+    function logout() {
+      localStorage.removeItem("alumni_id");
+      window.location.href = "index.html";
+    }
+
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', loadProfile);
+</script>
+
+</body>
+</html>
+
+
+

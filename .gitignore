@@ -1,0 +1,30 @@
+# ===== Node.js backend =====
+backend/node_modules/
+backend/.env
+backend/npm-debug.log*
+backend/yarn-debug.log*
+backend/yarn-error.log*
+backend/package-lock.json
+
+# ===== Build or output directories =====
+backend/dist/
+backend/build/
+frontend/dist/
+frontend/build/
+
+# ===== OS / IDE files =====
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ===== Logs =====
+*.log
+
+# ===== Temporary / cache files =====
+tmp/
+temp/
+.cache/
+
+# ===== Environment =====
+.env

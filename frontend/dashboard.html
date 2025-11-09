@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alumni Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-dark: #3a56d4;
+      --secondary: #3f37c9;
+      --accent: #4cc9f0;
+      --dark: #1a1a2e;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --light-gray: #e9ecef;
+      --success: #38b000;
+      --warning: #f72585;
+      --sidebar-width: 280px;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: #f5f7ff;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      line-height: 1.6;
+    }
+
+    /* Sidebar Styles */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: white;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+      z-index: 100;
+    }
+
+    .sidebar-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .sidebar-logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sidebar-logo i {
+      font-size: 1.8rem;
+    }
+
+    .sidebar-menu {
+      flex: 1;
+      padding: 1rem 0;
+      overflow-y: auto;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      padding: 0.85rem 1.5rem;
+      color: var(--gray);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      margin: 0.25rem 0;
+    }
+
+    .menu-item i {
+      width: 24px;
+      margin-right: 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    .menu-item:hover {
+      background: rgba(67, 97, 238, 0.1);
+      color: var(--primary);
+    }
+
+    .menu-item.active {
+      background: rgba(67, 97, 238, 0.1);
+      color: var(--primary);
+      border-left: 3px solid var(--primary);
+    }
+
+    .sidebar-footer {
+      padding: 1rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      font-size: 0.85rem;
+      color: var(--gray);
+      text-align: center;
+    }
+
+    /* Main Content Styles */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: white;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      color: var(--dark);
+    }
+
+    .profile-btn:hover {
+      color: var(--primary);
+    }
+
+    .profile-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    .profile-name {
+      font-weight: 500;
+    }
+
+    .logout-btn {
+      background: var(--light-gray);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--gray);
+    }
+
+    .logout-btn:hover {
+      background: #e2e6ea;
+      color: var(--dark);
+    }
+
+    .content-area {
+      flex: 1;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    .dashboard-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .welcome-section {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 20px rgba(67, 97, 238, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-section::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .welcome-section::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      right: -30px;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .welcome-section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .welcome-section p {
+      max-width: 600px;
+      opacity: 0.9;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .action-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .action-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(67, 97, 238, 0.15);
+    }
+
+    .action-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .action-title {
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .action-desc {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* Announcements Section */
+    .announcements-section {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title i {
+      color: var(--primary);
+    }
+
+    .view-all {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .view-all:hover {
+      color: var(--secondary);
+      text-decoration: underline;
+    }
+
+    .announcements-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .announcement-card {
+      padding: 1.25rem;
+      border-radius: 12px;
+      background: var(--light-gray);
+      transition: all 0.2s;
+      border-left: 4px solid var(--primary);
+    }
+
+    .announcement-card:hover {
+      transform: translateX(5px);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .announcement-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .announcement-title {
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .announcement-date {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    .announcement-content {
+      font-size: 0.9rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .announcement-author {
+      font-size: 0.8rem;
+      color: var(--gray);
+      text-align: right;
+      font-style: italic;
+    }
+
+    .empty-announcements {
+      text-align: center;
+      padding: 2rem;
+      color: var(--gray);
+    }
+
+    .empty-announcements i {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #ddd;
+    }
+
+    /* Upcoming Events Section */
+    .events-section {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .event-card {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      background: var(--light-gray);
+      transition: all 0.2s;
+    }
+
+    .event-card:hover {
+      transform: translateX(5px);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .event-date {
+      background: white;
+      border-radius: 8px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 60px;
+    }
+
+    .event-day {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .event-month {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--gray);
+      font-weight: 600;
+    }
+
+    .event-info {
+      flex: 1;
+    }
+
+    .event-title {
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .event-time {
+      font-size: 0.85rem;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .event-time i {
+      font-size: 0.8rem;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 1200px) {
+      .sidebar {
+        width: 80px;
+        overflow: hidden;
+      }
+      
+      .sidebar-header span,
+      .menu-item span {
+        display: none;
+      }
+      
+      .menu-item {
+        justify-content: center;
+        padding: 1rem;
+      }
+      
+      .menu-item i {
+        margin-right: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 0.5rem;
+      }
+      
+      .sidebar-header {
+        display: none;
+      }
+      
+      .sidebar-menu {
+        display: flex;
+        padding: 0;
+      }
+      
+      .menu-item {
+        padding: 0.75rem 1rem;
+        white-space: nowrap;
+      }
+      
+      .sidebar-footer {
+        display: none;
+      }
+      
+      .content-area {
+        padding: 1.5rem 1rem;
+      }
+      
+      .welcome-section {
+        padding: 1.5rem;
+      }
+      
+      .quick-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .quick-actions {
+        grid-template-columns: 1fr;
+      }
+      
+      .header-actions {
+        gap: 1rem;
+      }
+      
+      .profile-name {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fas fa-graduation-cap"></i>
+        <span>AlumniConnect</span>
+      </div>
+    </div>
+    
+    <div class="sidebar-menu">
+      <a href="dashboard.html" class="menu-item active">
+        <i class="fas fa-home"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="profile.html" class="menu-item">
+        <i class="fas fa-user"></i>
+        <span>My Profile</span>
+      </a>
+      <a href="alumni.html" class="menu-item">
+        <i class="fas fa-users"></i>
+        <span>Alumni Network</span>
+      </a>
+      <a href="messages.html" class="menu-item">
+        <i class="fas fa-comments"></i>
+        <span>Messages</span>
+      </a>
+      <a href="events.html" class="menu-item">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Events</span>
+      </a>
+    </div>
+    
+    <div class="sidebar-footer">
+      <p>&copy; 2025 AlumniConnect</p>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+    <header>
+      <div class="header-actions">
+        <a href="profile.html" class="profile-btn">
+          <div class="profile-avatar" id="userAvatar">JD</div>
+          <span class="profile-name" id="userName">John Doe</span>
+        </a>
+        <button class="logout-btn" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </header>
+
+    <div class="content-area">
+      <div class="dashboard-container">
+        <section class="welcome-section">
+          <h2 id="welcomeMessage">Welcome back, John!</h2>
+          <p>Stay connected with your alumni community. Check out the latest updates and activities below.</p>
+        </section>
+
+        <div class="quick-actions">
+          <a href="profile.html" class="action-card">
+            <div class="action-icon">
+              <i class="fas fa-user-edit"></i>
+            </div>
+            <h3 class="action-title">Update Profile</h3>
+            <p class="action-desc">Keep your information current</p>
+          </a>
+          
+          <a href="alumni.html" class="action-card">
+            <div class="action-icon">
+              <i class="fas fa-user-friends"></i>
+            </div>
+            <h3 class="action-title">Browse Alumni</h3>
+            <p class="action-desc">Connect with fellow graduates</p>
+          </a>
+          
+          <a href="messages.html" class="action-card">
+            <div class="action-icon">
+              <i class="fas fa-comments"></i>
+            </div>
+            <h3 class="action-title">Messages</h3>
+            <p class="action-desc">Check your inbox</p>
+          </a>
+          
+          <a href="events.html" class="action-card">
+            <div class="action-icon">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <h3 class="action-title">Events</h3>
+            <p class="action-desc">See upcoming gatherings</p>
+          </a>
+        </div>
+
+        <div class="announcements-section">
+          <div class="section-header">
+            <h3 class="section-title"><i class="fas fa-bullhorn"></i> Announcements</h3>
+            <a href="announcements.html" class="view-all">View All</a>
+          </div>
+          
+          <div class="announcements-list" id="announcementsList">
+            <div class="empty-announcements">
+              <i class="fas fa-bell-slash"></i>
+              <p>Loading announcements...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="events-section">
+          <div class="section-header">
+            <h3 class="section-title"><i class="fas fa-calendar"></i> Upcoming Events</h3>
+            <a href="events.html" class="view-all">View All</a>
+          </div>
+          
+          <div class="events-list" id="eventsList">
+            <div class="empty-announcements">
+              <i class="fas fa-calendar-times"></i>
+              <p>Loading events...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Check authentication
+    const userId = localStorage.getItem("alumni_id");
+    
+    if (!userId) {
+      window.location.href = "index.html";
+    }
+
+    // Fetch all dashboard data
+    async function loadDashboardData() {
+      try {
+        // Fetch user profile
+        const userRes = await fetch(`http://localhost:3000/api/profile/${userId}`);
+        
+        if (userRes.ok) {
+          const userData = await userRes.json();
+          updateUserProfile(userData);
+        }
+
+        // Fetch announcements
+        const announcementsRes = await fetch(`http://localhost:3000/api/announcements`);
+        
+        if (announcementsRes.ok) {
+          const announcements = await announcementsRes.json();
+          renderAnnouncements(announcements.slice(0, 3)); // Show latest 3 announcements
+        }
+
+        // Fetch upcoming events
+        const eventsRes = await fetch(`http://localhost:3000/api/events`);
+        
+        if (eventsRes.ok) {
+          const events = await eventsRes.json();
+          renderEvents(events.slice(0, 3)); // Show next 3 events
+        }
+        
+      } catch (err) {
+        console.error("Error loading dashboard data:", err);
+        showErrorMessages();
+      }
+    }
+
+    function updateUserProfile(userData) {
+      document.getElementById("welcomeMessage").textContent = `Welcome back, ${userData.name || "Alumni"}!`;
+      document.getElementById("userAvatar").textContent = getInitials(userData.name);
+      document.getElementById("userName").textContent = userData.name || "Profile";
+    }
+
+    function renderAnnouncements(announcements) {
+      const container = document.getElementById('announcementsList');
+      
+      if (!announcements || announcements.length === 0) {
+        container.innerHTML = `
+          <div class="empty-announcements">
+            <i class="fas fa-bell-slash"></i>
+            <p>No announcements yet</p>
+          </div>
+        `;
+        return;
+      }
+      
+      container.innerHTML = '';
+      announcements.forEach(announcement => {
+        const announcementDate = new Date(announcement.date).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        });
+        
+        const card = document.createElement('div');
+        card.className = 'announcement-card';
+        card.innerHTML = `
+          <div class="announcement-header">
+            <div class="announcement-title">${announcement.title}</div>
+            <div class="announcement-date">${announcementDate}</div>
+          </div>
+          <div class="announcement-content">${announcement.content}</div>
+          <div class="announcement-author">- ${announcement.author}</div>
+        `;
+        
+        container.appendChild(card);
+      });
+    }
+
+    function renderEvents(events) {
+      const container = document.getElementById('eventsList');
+      
+      if (!events || events.length === 0) {
+        container.innerHTML = `
+          <div class="empty-announcements">
+            <i class="fas fa-calendar-times"></i>
+            <p>No upcoming events</p>
+          </div>
+        `;
+        return;
+      }
+      
+      container.innerHTML = '';
+      events.forEach(event => {
+        const eventDate = new Date(event.date);
+        const eventDay = eventDate.getDate();
+        const eventMonth = eventDate.toLocaleString('default', { month: 'short' });
+        const eventTime = eventDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        
+        const card = document.createElement('div');
+        card.className = 'event-card';
+        card.innerHTML = `
+          <div class="event-date">
+            <div class="event-day">${eventDay}</div>
+            <div class="event-month">${eventMonth}</div>
+          </div>
+          <div class="event-info">
+            <div class="event-title">${event.title}</div>
+            <div class="event-time">
+              <i class="fas fa-clock"></i> ${eventTime} - ${event.location}
+            </div>
+          </div>
+        `;
+        
+        card.addEventListener('click', () => {
+          window.location.href = `event-details.html?id=${event.id}`;
+        });
+        
+        container.appendChild(card);
+      });
+    }
+
+    function showErrorMessages() {
+      const announcementsList = document.getElementById('announcementsList');
+      announcementsList.innerHTML = `
+        <div class="empty-announcements">
+          <i class="fas fa-exclamation-triangle"></i>
+          <p>Failed to load announcements</p>
+        </div>
+      `;
+      
+      const eventsList = document.getElementById('eventsList');
+      eventsList.innerHTML = `
+        <div class="empty-announcements">
+          <i class="fas fa-exclamation-triangle"></i>
+          <p>Failed to load events</p>
+        </div>
+      `;
+    }
+
+    function getInitials(name) {
+      if (!name) return "A";
+      return name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+    }
+
+    function logout() {
+      localStorage.removeItem("alumni_id");
+      window.location.href = "index.html";
+    }
+
+    // Load data when page loads
+    document.addEventListener('DOMContentLoaded', loadDashboardData);
+  </script>
+</body>
+</html>
